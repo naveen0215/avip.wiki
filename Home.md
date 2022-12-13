@@ -29,7 +29,8 @@ After last WVALID/WREADY with WLAST asserted slave sets signals on B channel lik
 Masters have to put W channel data in the same order as AW channel's data. Mixing orders between multiple transactions on AW and W channels is not allowed. In AXI3 the order of write data were altered by giving its specific IDs and based on the ID specified with the write data the slave was able to identify its write address.  
 
 **Cause for Deadlock Condition during write operation:**  
-If the master is allowed to wait for AW  to be accepted before putting W channel data. This assumption is wrong and may create a deadlock.    
+If the master is allowed to wait for AW  to be accepted even after putting W channel data. This attempt of transferring data into slave is not possible as master has not given any address for writing the data. This condition may create a deadlock.   
+  
 To prevent a deadlock situation, we must observe the dependencies that exist between the handshake signals.
 In any transaction: the VALID signal of one AXI component must not be dependent on the READY signal of the other component in the transaction the READY signal can wait for assertion of the VALID signal. 
 

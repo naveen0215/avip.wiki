@@ -21,7 +21,10 @@ assert WVALID and wait until WREADY is asserted. The process continues until all
 After last WVALID/WREADY with WLAST asserted slave sets signals on B channel like: BID, BRESP and then raises BVALID to signal to master that response to write is done.   
 
 **Order of writing the data:**
-Masters have to put W channel data in the same order as AW channel's data. Mixing orders between multiple transactions on AW and W channels is not allowed. In AXI3 the order of write data were altered by giving its specific IDs and based on the ID specified with the write data the slave was able to identify its write address.   
+Masters have to put W channel data in the same order as AW channel's data. Mixing orders between multiple transactions on AW and W channels is not allowed. In AXI3 the order of write data were altered by giving its specific IDs and based on the ID specified with the write data the slave was able to identify its write address.  
 
-At what time write data transfer can happen to the interface.
+**Cause for Deadlock Condition during write operation**  
+
+
+
 

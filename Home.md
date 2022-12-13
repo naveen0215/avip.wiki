@@ -17,8 +17,9 @@ WREADY| Slave/Subordinate |  Write ready. This signal indicates that the slave c
 
 The AXI Master asserts the WVALID signal only when it drives valid write data. The WVALID signal remains asserted until the AXI Slave accepts the write data by asserting the WREADY signal.   
  Incase if the burst is greater than 1, when WREADY is asserted, the AXI Master must place another data on the bus,
-assert WVALID and wait until WREADY is asserted. The process continues until all the bursts are completed. On last beat master asserts WLAST and performs the last beat write operation.   
-WSTRB[3:0] 
+assert WVALID and wait until WREADY is asserted. The process continues until all the bursts are completed. On last beat master asserts WLAST and performs the last beat write operation.  
+ Based on the WSTRB[3:0] value the WDATA is transferred in each cycle. WSTRB has to be given value as 4'b1111 for tranferring 32 bit of data. Each bit represents the each byte of WDATA.
+ 
   
 
 After last WVALID/WREADY with WLAST asserted slave sets signals on B channel like: BID, BRESP and then raises BVALID to signal to master that response to write is done. 
@@ -33,7 +34,13 @@ To prevent a deadlock situation, we must observe the dependencies that exist bet
 In any transaction: the VALID signal of one AXI component must not be dependent on the READY signal of the other component in the transaction the READY signal can wait for assertion of the VALID signal. 
 
 **For example:**   
-If the WDATA ,WVALID and WREADY is asserted before asserting the AW channel, then there will be dependency on AW channel for the address of the slave and meanwhile slave is also ready to receive the data but it is still waiting for AW channel to get asserted this creates a deadlock condition(slave does'nt perform any operation untill this active write transaction is completed).  
+If the WDATA ,WVALID and WREADY is asserted before asserting the AW channel, then there will be dependency on AW channel for the address of the slave and meanwhile slave is also ready to receive the data but it is still waiting for AW channel to get asserted this creates a deadlock condition(slave does'nt perform any operation untill this active write transaction is completed).   
+
+**Why AXI4 does'nt support WID:**    
+
+AXI4 has removed the support for write data interleaving hence data has to strictly follow the AW order. If there is WID signal then it may violate the write data by merging with different WID values.  
+
+  
 
 
 
